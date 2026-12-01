@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import About from './About/About';
 import Contact from './Contact/Contact';
+import Footer from './Footer/Footer';
 import NavMenu from './NavMenu/NavMenu';
 import NotFoundPage from './NotFoundPage';
 import Projects from './Projects/Projects';
@@ -25,6 +26,7 @@ const App = () => {
 								<Route path="*" element={<NotFoundPage />} />
 							</Routes>
 						</main>
+						<Footer />
 					</BrowserRouter>
 				</div>
 			</ThemeProvider>

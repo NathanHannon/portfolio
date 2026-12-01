@@ -1,10 +1,8 @@
-// src/About/About.js
+// src/About/About.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { TypeAnimation } from 'react-type-animation';
 import { motion } from 'framer-motion';
-import programming from '../../assets/SVGs/programming.svg';
 import html5 from '../../assets/tech-logos/html.svg';
 import css3 from '../../assets/tech-logos/css.svg';
 import javascript from '../../assets/tech-logos/javascript.svg';
@@ -23,33 +21,47 @@ import python from '../../assets/tech-logos/python.svg';
 import docker from '../../assets/tech-logos/docker.svg';
 import './About.scss';
 
-// Define skills array for easier mapping
-const skills = [
-    { name: 'HTML5', icon: html5 },
-    { name: 'CSS3', icon: css3 },
-    { name: 'JavaScript', icon: javascript },
-    { name: 'TypeScript', icon: typescript },
-    { name: 'Node.js', icon: nodejs },
-    { name: 'React', icon: react },
-    { name: 'Angular', icon: angular },
-    { name: 'C#', icon: csharp },
-    { name: 'Go', icon: go },
-    { name: 'Java', icon: java },
-    { name: 'Python', icon: python },
-    { name: 'Linux', icon: linux },
-    { name: 'MongoDB', icon: mongodb },
-    { name: 'PostgreSQL', icon: postgresql },
-    { name: 'SQL Server', icon: mssql },
-    { name: 'Docker', icon: docker }
+const skillGroups = [
+    {
+        category: 'Frontend',
+        skills: [
+            { name: 'HTML5', icon: html5 },
+            { name: 'CSS3', icon: css3 },
+            { name: 'JavaScript', icon: javascript },
+            { name: 'TypeScript', icon: typescript },
+            { name: 'React', icon: react },
+            { name: 'Angular', icon: angular },
+        ],
+    },
+    {
+        category: 'Backend & Languages',
+        skills: [
+            { name: 'Node.js', icon: nodejs },
+            { name: 'C#', icon: csharp },
+            { name: 'Go', icon: go },
+            { name: 'Java', icon: java },
+            { name: 'Python', icon: python },
+        ],
+    },
+    {
+        category: 'Data & Infrastructure',
+        skills: [
+            { name: 'PostgreSQL', icon: postgresql },
+            { name: 'SQL Server', icon: mssql },
+            { name: 'MongoDB', icon: mongodb },
+            { name: 'Docker', icon: docker },
+            { name: 'Linux', icon: linux },
+        ],
+    },
 ];
 
 // Animation variants for Framer Motion
 const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 24 },
     visible: (i = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { delay: i * 0.08, duration: 0.6, ease: [0.4, 0, 0.2, 1] },
+        transition: { delay: i * 0.06, duration: 0.55, ease: [0.4, 0, 0.2, 1] },
     }),
 };
 
@@ -57,7 +69,7 @@ const staggerContainer = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
-        transition: { staggerChildren: 0.06, delayChildren: 0.2 },
+        transition: { staggerChildren: 0.05, delayChildren: 0.1 },
     },
 };
 
@@ -73,24 +85,18 @@ const About = () => {
                 <div className="hero-inner">
                     <motion.div
                         className="hero-content"
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                        transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
                     >
                         <span className="hero-label mono">Software Developer</span>
                         <h1 className="hero-title">
-                            <TypeAnimation
-                                cursor={true}
-                                sequence={["Hi, I'm Nathan.", 1000]}
-                                wrapper="span"
-                                repeat={false}
-                                speed={50}
-                            />
+                            Hi, I'm Nathan.{' '}
+                            <em className="hero-title-accent">I build thoughtful software.</em>
                         </h1>
                         <p className="hero-description">
-                            I build thoughtful, scalable software that blends clean architecture
-                            with intuitive user experience. Passionate about leveraging technology
-                            to create solutions that make a meaningful impact.
+                            Full-stack engineer focused on clean architecture, resilient backends,
+                            and intuitive user interfaces that make a meaningful impact.
                         </p>
                         <div className="hero-actions">
                             <Link to="/projects" className="btn btn-primary hero-btn">
@@ -101,15 +107,43 @@ const About = () => {
                             </Link>
                         </div>
                     </motion.div>
+
                     <motion.div
                         className="hero-visual"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1, delay: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.85, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
                     >
-                        <div className="hero-image-wrapper">
-                            <img src={programming} alt="Developer illustration" className="hero-illustration" />
-                            <div className="hero-glow" />
+                        <div className="hero-code-wrapper">
+                            <div className="hero-code-card" aria-label="Developer profile summary">
+                                <div className="code-card-header">
+                                    <div className="code-card-dots" aria-hidden="true">
+                                        <span />
+                                        <span />
+                                        <span />
+                                    </div>
+                                    <span className="code-card-filename mono">nathan.config.ts</span>
+                                </div>
+                                <pre className="code-card-body mono">
+                                    <code>
+                                        <span className="tok-kw">export const</span>{' '}
+                                        <span className="tok-id">developer</span> = {'{\n'}
+                                        {'  '}<span className="tok-key">name</span>:{' '}
+                                        <span className="tok-str">'Nathan Hannon'</span>,{'\n'}
+                                        {'  '}<span className="tok-key">role</span>:{' '}
+                                        <span className="tok-str">'Full-Stack Developer'</span>,{'\n'}
+                                        {'  '}<span className="tok-key">focus</span>: [{'\n'}
+                                        {'    '}<span className="tok-str">'Web Architecture'</span>,{'\n'}
+                                        {'    '}<span className="tok-str">'APIs & Databases'</span>,{'\n'}
+                                        {'    '}<span className="tok-str">'Developer Experience'</span>,{'\n'}
+                                        {'  '}],{'\n'}
+                                        {'  '}<span className="tok-key">craft</span>:{' '}
+                                        <span className="tok-str">'clean, scalable, fast'</span>,{'\n'}
+                                        {'};'}
+                                    </code>
+                                </pre>
+                            </div>
+                            <div className="hero-glow" aria-hidden="true" />
                         </div>
                     </motion.div>
                 </div>
@@ -150,31 +184,40 @@ const About = () => {
                         <span className="section-label mono">Toolkit</span>
                         <h2 className="section-heading">Technologies I Work With</h2>
                     </motion.div>
-                    <motion.div
-                        className="skills-grid"
-                        variants={staggerContainer}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-80px" }}
-                    >
-                        {skills.map((skill, index) => (
-                            <motion.div
-                                key={skill.name}
-                                className="skill-card"
-                                custom={index}
-                                variants={fadeUp}
-                            >
-                                <img
-                                    src={skill.icon}
-                                    alt={skill.name}
-                                    className="skill-icon"
-                                    width="48"
-                                    height="48"
-                                />
-                                <span className="skill-name">{skill.name}</span>
-                            </motion.div>
+
+                    <div className="skills-groups">
+                        {skillGroups.map((group) => (
+                            <div key={group.category} className="skills-group">
+                                <h3 className="skills-group-title mono">{group.category}</h3>
+                                <motion.div
+                                    className="skills-grid"
+                                    variants={staggerContainer}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, margin: "-60px" }}
+                                >
+                                    {group.skills.map((skill, index) => (
+                                        <motion.div
+                                            key={skill.name}
+                                            className="skill-card"
+                                            custom={index}
+                                            variants={fadeUp}
+                                        >
+                                            <img
+                                                src={skill.icon}
+                                                alt={skill.name}
+                                                className="skill-icon"
+                                                width="40"
+                                                height="40"
+                                                loading="lazy"
+                                            />
+                                            <span className="skill-name">{skill.name}</span>
+                                        </motion.div>
+                                    ))}
+                                </motion.div>
+                            </div>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
             </section>
         </div>
