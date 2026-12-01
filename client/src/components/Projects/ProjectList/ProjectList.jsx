@@ -28,16 +28,19 @@ const ProjectList = ({ projectArray }) => (
             className="projectList-grid"
         >
             <AnimatePresence>
-                {projectArray.map((project) => (
-                    <motion.div
-                        key={project.id}
-                        variants={cardVariants}
-                        layout
-                        className="projectList-item"
-                    >
-                        <ProjectCard projects={project} />
-                    </motion.div>
-                ))}
+                {projectArray.map((project, index) => {
+                    const isFeatured = index === 0 && projectArray.length > 1;
+                    return (
+                        <motion.div
+                            key={project.id}
+                            variants={cardVariants}
+                            layout
+                            className={`projectList-item ${isFeatured ? 'projectList-item--featured' : ''}`}
+                        >
+                            <ProjectCard projects={project} featured={isFeatured} />
+                        </motion.div>
+                    );
+                })}
             </AnimatePresence>
         </motion.div>
     </div>

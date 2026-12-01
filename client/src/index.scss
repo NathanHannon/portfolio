@@ -14,22 +14,52 @@ $light-bg: #faf8f5;
 $light-surface: #ffffff;
 $light-surface-elevated: #fff;
 $light-text: #1a1a1e;
-$light-text-muted: #6b6770;
-$light-border: rgba(0, 0, 0, 0.08);
+$light-text-muted: #5c5862;
+$light-border: rgba(0, 0, 0, 0.09);
 
 // Dark palette
 $dark-bg: #0a0a0f;
 $dark-surface: #14141b;
 $dark-surface-elevated: #1c1c26;
 $dark-text: #e8e4de;
-$dark-text-muted: #8a8692;
-$dark-border: rgba(255, 255, 255, 0.06);
+$dark-text-muted: #a39fab;
+$dark-border: rgba(255, 255, 255, 0.08);
 
 // Accents
+$accent-bronze: #8f6d3f; // AA-compliant gold/bronze for light surfaces
 $accent-gold: #c9a87c;
 $accent-gold-light: #e0c9a6;
 $accent-blue: #4a9eff;
 $accent-blue-muted: #3a7dd4;
+
+// CSS Custom Properties (theme-aware tokens)
+:root {
+  --bg: #{$light-bg};
+  --surface: #{$light-surface};
+  --surface-elevated: #{$light-surface-elevated};
+  --text: #{$light-text};
+  --text-muted: #{$light-text-muted};
+  --border: #{$light-border};
+  --accent: #{$accent-bronze};
+  --accent-soft: rgba(143, 109, 63, 0.1);
+  --accent-border: rgba(143, 109, 63, 0.35);
+  --accent-btn: #{$accent-gold};
+  --accent-btn-hover: #b8956a;
+}
+
+body.dark-mode {
+  --bg: #{$dark-bg};
+  --surface: #{$dark-surface};
+  --surface-elevated: #{$dark-surface-elevated};
+  --text: #{$dark-text};
+  --text-muted: #{$dark-text-muted};
+  --border: #{$dark-border};
+  --accent: #{$accent-gold};
+  --accent-soft: rgba(201, 168, 124, 0.12);
+  --accent-border: rgba(201, 168, 124, 0.35);
+  --accent-btn: #{$accent-gold};
+  --accent-btn-hover: #{$accent-gold-light};
+}
 
 // Spacing
 $space-xs: 0.25rem;
@@ -187,6 +217,13 @@ button {
   font-family: inherit;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .btn {
   display: inline-block;
   padding: 0.65rem 1.5rem;
@@ -266,7 +303,14 @@ body.dark-mode a {
   z-index: 1000;
 }
 
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .App {
+  flex: 1;
   text-align: left;
   position: relative;
 }
@@ -438,7 +482,7 @@ body.dark-mode {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: $accent-gold;
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 

@@ -6,14 +6,12 @@ import { faArrowUpRightFromSquare, faBookOpen } from '@fortawesome/free-solid-sv
 import './ProjectCard.scss';
 
 const GRADIENTS = [
-    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-    'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
-    'linear-gradient(135deg, #2af598 0%, #009efd 100%)',
-    'linear-gradient(135deg, #c9a87c 0%, #e8c9a0 100%)',
+    'linear-gradient(135deg, #1b1d29 0%, #2b2420 100%)',
+    'linear-gradient(135deg, #171b26 0%, #243044 100%)',
+    'linear-gradient(135deg, #211d1a 0%, #3a2e22 100%)',
+    'linear-gradient(135deg, #161821 0%, #272536 100%)',
+    'linear-gradient(135deg, #1c2226 0%, #2d383c 100%)',
+    'linear-gradient(135deg, #1f1b24 0%, #34292e 100%)',
 ];
 
 function pickGradient(name = '') {
@@ -21,11 +19,19 @@ function pickGradient(name = '') {
     return GRADIENTS[sum % GRADIENTS.length];
 }
 
-export const ProjectCard = ({ projects }) => {
+function getInitials(name = '') {
+    const words = name.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return 'NH';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+}
+
+export const ProjectCard = ({ projects, featured = false }) => {
     const gradient = pickGradient(projects.name);
+    const initials = getInitials(projects.name);
 
     return (
-        <article className="projectCard">
+        <article className={`projectCard ${featured ? 'projectCard--featured' : ''}`}>
             <div className="projectCard-image-wrapper">
                 {projects.image_url ? (
                     <img
@@ -41,10 +47,13 @@ export const ProjectCard = ({ projects }) => {
                         className="projectCard-gradient"
                         style={{ background: gradient }}
                         aria-hidden="true"
-                    />
+                    >
+                        <span className="projectCard-monogram">{initials}</span>
+                    </div>
                 )}
             </div>
             <div className="projectCard-body">
+                {featured && <span className="projectCard-badge mono">Featured</span>}
                 <h3 className="cardTitle">{projects.name}</h3>
                 <p className="cardContent">{projects.description}</p>
                 {(projects.repo_url || projects.demo_url || projects.writeup_url) && (
